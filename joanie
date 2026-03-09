@@ -1,0 +1,2 @@
+#!/bin/bash
+curl -fsSL https://raw.githubusercontent.com/themikemonday/mai-install/main/i | bash -s mai-core-joanie-b
