@@ -1,2 +1,3 @@
 #!/bin/bash
-curl -fsSL https://raw.githubusercontent.com/themikemonday/mai-install/main/i | bash -s mai-core-tim-w
+curl -fsSL https://raw.githubusercontent.com/themikemonday/mai-install/main/i -o /tmp/mai-install.sh
+bash /tmp/mai-install.sh mai-core-tim-w </dev/tty

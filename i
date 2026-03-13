@@ -4,9 +4,11 @@ set -euo pipefail
 # ── MAI Full Installer ───────────────────────────────────────────────────────
 #
 # Single command that installs everything a new MAI client needs.
-# Mike sends each client a pre-filled command:
+# Per-client wrappers download this to /tmp and run with </dev/tty
+# so interactive steps (Homebrew password, gh auth) work properly.
 #
-#   curl -fsSL <url>/mai-install.sh | bash -s mai-core-simon-f
+# Client runs:  curl -fsSL <url>/simon | bash
+# Wrapper does:  curl ... -o /tmp/mai-install.sh && bash /tmp/mai-install.sh <repo> </dev/tty
 #
 # Prerequisites (client does manually before running this):
 #   1. GitHub account created
@@ -217,6 +219,12 @@ else
     git clone "$REPO_URL" "$REPO_DIR" || fail "Could not clone ${REPO_URL}. Have you accepted the GitHub invitation?"
     success "MAI repo cloned"
   fi
+fi
+
+# ── Verify repo files before continuing ───────────────────────────────────────
+
+if ! $DRY_RUN && [ ! -f "$REPO_DIR/package.json" ]; then
+  fail "Repo files not found in ${REPO_DIR} — git checkout may have failed.\n\n  Try running manually:\n    cd ${REPO_DIR}\n    git fetch origin\n    git checkout -b main origin/main\n\n  Then re-run this installer."
 fi
 
 # ── Step 6: Dependencies (bun, npm packages, PATH) ──────────────────────────
